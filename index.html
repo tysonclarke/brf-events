@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BRF Events — Black River Falls + Jackson County Calendar</title>
+<meta name="description" content="The free community calendar for Black River Falls and Jackson County, Wisconsin. Updated twice a week. Subscribe to get every local event on your phone.">
+
+<!-- OpenGraph for Facebook shares -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="BRF Events — Black River Falls Community Calendar">
+<meta property="og:description" content="What's happening this week in Black River Falls + Jackson County. Free, updated twice a week. Add it to your phone calendar in one tap.">
+<meta property="og:url" content="https://brfevents.com">
+<meta property="og:site_name" content="BRF Events">
+<meta property="og:image" content="https://brfevents.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="BRF Events — Black River Falls Calendar">
+<meta name="twitter:description" content="What's happening this week in BRF + Jackson County.">
+
+<meta name="keywords" content="Black River Falls events, BRF events, Jackson County WI events, things to do Black River Falls, BRF calendar">
+<link rel="canonical" href="https://brfevents.com">
+
+<!--
+  HERO BACKGROUND IMAGES — currently placeholders.
+  To swap in actual BRF photos: replace the URLs below in .hero-slide elements with your own.
+  Recommended: 1600x900 minimum, .jpg, hosted in /img/ folder of your repo.
+  Tys: when you have photos of the falls, downtown, fairgrounds, fall foliage, etc., swap them in.
+-->
+
+<style>
+:root {
+  --brand: #c85a28;
+  --brand-dark: #a03e0e;
+  --bg: #fafaf7;
+  --card: #ffffff;
+  --text: #1a1a1a;
+  --muted: #666;
+  --border: #e5e5e0;
+  --accent: #fdf6e0;
+  --accent-border: #e3c87a;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1a1a17;
+    --card: #252521;
+    --text: #f0efea;
+    --muted: #999;
+    --border: #3a3a35;
+    --accent: #3a2f10;
+    --accent-border: #6e4e0b;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+.container { max-width: 760px; margin: 0 auto; padding: 16px; }
+
+/* HERO with rotating background */
+.hero {
+  position: relative;
+  min-height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  overflow: hidden;
+  background: linear-gradient(135deg, #2a4d3a 0%, #c85a28 100%); /* fallback */
+}
+.hero-slides {
+  position: absolute; inset: 0; z-index: 0;
+}
+.hero-slide {
+  position: absolute; inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  animation: fade 30s infinite;
+}
+.hero-slide:nth-child(1) {
+  background-image: url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=1600&q=80&auto=format&fit=crop');
+  animation-delay: 0s;
+}
+.hero-slide:nth-child(2) {
+  background-image: url('https://images.unsplash.com/photo-1448375240586-882707db888b?w=1600&q=80&auto=format&fit=crop');
+  animation-delay: 6s;
+}
+.hero-slide:nth-child(3) {
+  background-image: url('https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=1600&q=80&auto=format&fit=crop');
+  animation-delay: 12s;
+}
+.hero-slide:nth-child(4) {
+  background-image: url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1600&q=80&auto=format&fit=crop');
+  animation-delay: 18s;
+}
+.hero-slide:nth-child(5) {
+  background-image: url('https://images.unsplash.com/photo-1472214103451-9374bd1c798e?w=1600&q=80&auto=format&fit=crop');
+  animation-delay: 24s;
+}
+@keyframes fade {
+  0% { opacity: 0; }
+  4% { opacity: 1; }
+  20% { opacity: 1; }
+  24% { opacity: 0; }
+  100% { opacity: 0; }
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.65) 100%);
+  z-index: 1;
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 40px 20px;
+  max-width: 720px;
+  width: 100%;
+}
+.hero h1 {
+  margin: 0 0 6px;
+  font-size: 44px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+@media (max-width: 600px) { .hero h1 { font-size: 34px; } }
+.hero .tag {
+  font-size: 15px;
+  margin-bottom: 16px;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.5);
+  opacity: 0.95;
+}
+.cta-row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 11px 18px; border-radius: 8px; font-size: 14px; font-weight: 600;
+  text-decoration: none; cursor: pointer; border: 1px solid var(--border);
+  background: var(--card); color: var(--text);
+  transition: transform 0.1s, box-shadow 0.1s;
+  font-family: inherit;
+}
+.btn:hover { transform: translateY(-1px); box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
+.btn.primary { background: var(--brand); color: white; border-color: var(--brand); }
+.btn.primary:hover { background: var(--brand-dark); border-color: var(--brand-dark); }
+.btn.hero-btn {
+  background: rgba(255,255,255,0.95);
+  color: #1a1a1a;
+  border-color: rgba(255,255,255,0.95);
+  backdrop-filter: blur(8px);
+}
+.btn.hero-btn.primary {
+  background: var(--brand);
+  color: white;
+  border-color: var(--brand);
+}
+
+/* Photo credit overlay */
+.photo-credit {
+  position: absolute;
+  bottom: 6px; right: 10px;
+  font-size: 10px;
+  color: rgba(255,255,255,0.5);
+  z-index: 2;
+}
+
+/* Sponsor / Featured */
+.featured {
+  background: var(--accent); border: 1px solid var(--accent-border);
+  border-radius: 10px; padding: 14px 16px; margin: 16px 0;
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+}
+.featured .label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: #6e4e0b; }
+.featured .title { font-size: 16px; font-weight: 700; margin: 2px 0; }
+.featured .desc { font-size: 13px; color: var(--muted); }
+.featured .body { flex: 1; min-width: 200px; }
+
+/* Tabs */
+.tabs {
+  display: flex; gap: 4px; border-bottom: 1px solid var(--border);
+  margin: 18px 0 14px; overflow-x: auto; -webkit-overflow-scrolling: touch;
+}
+.tab {
+  padding: 10px 14px; border: none; background: none; cursor: pointer;
+  font-size: 14px; color: var(--muted); border-bottom: 2px solid transparent;
+  white-space: nowrap; font-family: inherit;
+}
+.tab.active { color: var(--text); border-bottom-color: var(--brand); font-weight: 600; }
+
+/* Day groups */
+.day-group { margin-bottom: 18px; }
+.day-hdr {
+  font-weight: 700; font-size: 14px; color: var(--brand);
+  margin-bottom: 8px; letter-spacing: 0.3px; text-transform: uppercase;
+}
+.event {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 8px; padding: 12px 14px; margin-bottom: 8px;
+}
+.event .name { font-weight: 600; font-size: 15px; margin-bottom: 3px; }
+.event .meta { color: var(--muted); font-size: 13px; }
+.event.sports { border-left: 3px solid #1f5d28; }
+.event.sports-hot { border-left: 3px solid #8a2908; }
+.event.national { border-left: 3px solid #b8860b; }
+.event.tys { border-left: 3px solid var(--brand); }
+.event-actions {
+  display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap;
+}
+.event-actions a {
+  font-size: 12px; padding: 4px 10px; border-radius: 4px;
+  text-decoration: none; color: var(--muted); border: 1px solid var(--border);
+  background: transparent;
+}
+.event-actions a:hover { background: var(--accent); color: var(--text); }
+
+/* Sub-banner cards */
+.sub-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 10px; padding: 16px 18px; margin: 18px 0;
+}
+.sub-card.bordered-yellow { border-color: var(--accent-border); background: var(--accent); }
+.sub-card.bordered-blue { border-color: #a8c5d8; background: #eef4f8; }
+@media (prefers-color-scheme: dark) {
+  .sub-card.bordered-blue { background: #1d2c38; border-color: #2d4252; }
+}
+.sub-card h3 { margin: 0 0 6px; font-size: 16px; }
+.sub-card .lead { font-size: 14px; margin: 0 0 10px; }
+.sub-card .hint { font-size: 12px; color: var(--muted); margin-top: 8px; }
+.sub-card.center { text-align: center; }
+.sub-card .pill { display: inline-block; font-size: 11px; padding: 2px 8px; background: var(--brand); color: white; border-radius: 12px; font-weight: 700; letter-spacing: 0.3px; margin-bottom: 6px; }
+.sub-card .pill.gray { background: #888; }
+
+/* Year view */
+.year-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+@media (min-width: 600px) { .year-grid { grid-template-columns: 1fr 1fr; } }
+.year-month {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 8px; padding: 12px;
+}
+.year-month h3 { margin: 0 0 6px; color: var(--brand); font-size: 14px; }
+.year-month .y-evt { font-size: 12px; padding: 3px 0; border-bottom: 1px dotted var(--border); }
+.year-month .y-evt:last-child { border-bottom: none; }
+.year-month .y-date { color: var(--muted); display: inline-block; width: 38px; }
+
+/* Section divider with subtle wave */
+.divider {
+  margin: 28px 0;
+  height: 16px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 16' preserveAspectRatio='none'><path d='M0,8 Q200,0 400,8 T800,8' stroke='%23c85a28' stroke-width='1.5' fill='none' opacity='0.3'/></svg>");
+  background-repeat: no-repeat;
+  background-size: 100% 16px;
+}
+
+/* Footer */
+footer {
+  text-align: center; padding: 28px 16px;
+  font-size: 12px; color: var(--muted);
+  border-top: 1px solid var(--border); margin-top: 32px;
+}
+footer a { color: var(--muted); }
+
+/* Sponsor slot placeholder */
+.sponsor-rail {
+  background: var(--card); border: 1px dashed var(--border);
+  border-radius: 8px; padding: 12px; margin: 14px 0;
+  font-size: 13px; color: var(--muted); text-align: center;
+}
+
+/* Print */
+@media print {
+  .cta-row, .tabs, .event-actions, .sub-card, footer, .sponsor-rail, .hero-slides, .hero { display: none; }
+  body { background: white; color: black; }
+  .event { break-inside: avoid; border: 1px solid #ccc; }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO with rotating background imagery -->
+<section class="hero">
+  <div class="hero-slides">
+    <div class="hero-slide"></div>
+    <div class="hero-slide"></div>
+    <div class="hero-slide"></div>
+    <div class="hero-slide"></div>
+    <div class="hero-slide"></div>
+  </div>
+  <div class="hero-content">
+    <h1>BRF Events</h1>
+    <div class="tag">Free community calendar • Black River Falls + Jackson County • Updated twice a week</div>
+    <div class="cta-row">
+      <a class="btn primary hero-btn" href="webcal://brfevents.com/calendar.ics">📅 Subscribe to all events</a>
+      <a class="btn hero-btn" href="#submit">+ Submit an event</a>
+    </div>
+  </div>
+  <div class="photo-credit">Hero photos: placeholders, will be replaced with BRF imagery</div>
+</section>
+
+<div class="container">
+
+<!-- Featured slot - puppy-dog close, rotates Tys's businesses for free -->
+<div class="featured" id="featured">
+  <div class="body">
+    <div class="label">Featured this month</div>
+    <div class="title">PJ's Bar</div>
+    <div class="desc">20 S 2nd Street, Black River Falls. Pizza, drinks, the bar where things actually happen. <strong>Inappropriate T-Shirt Wednesdays.</strong></div>
+  </div>
+</div>
+
+<div class="tabs" id="tabs">
+  <button class="tab active" data-view="week">This Week</button>
+  <button class="tab" data-view="next">Next Week</button>
+  <button class="tab" data-view="month">This Month</button>
+  <button class="tab" data-view="year">Year</button>
+</div>
+
+<div id="view"></div>
+
+<div class="divider"></div>
+
+<!-- Calendar subscribe nudge -->
+<div class="sub-card center bordered-yellow">
+  <h3>Never miss a BRF event again</h3>
+  <p class="lead">Subscribe once and every event auto-appears on your iPhone or Google Calendar — Cinco, Packers home games, fair week, the whole town.</p>
+  <a class="btn primary" href="webcal://brfevents.com/calendar.ics">Add to my calendar</a>
+  <div class="hint">Works with Apple Calendar, Google Calendar, Outlook</div>
+</div>
+
+<!-- Sponsor placeholder - phase 2 -->
+<div class="sponsor-rail">Local business? <a href="#suggest">Get in touch</a> when sponsor slots open.</div>
+
+<div class="divider"></div>
+
+<!-- TWO CLEARLY-SEPARATED INPUT BOXES -->
+
+<!-- Submit event -->
+<div class="sub-card center" id="submit">
+  <span class="pill">Got an event?</span>
+  <h3>Submit an event for the calendar</h3>
+  <p class="lead">For things happening in BRF or Jackson County — concerts, fundraisers, store openings, school stuff. We'll add it within 48 hours.</p>
+  <a class="btn primary" href="mailto:tyson.clarke@gmail.com?subject=SUBMIT%20EVENT%20-%20BRF%20Events&body=What's%20the%20event%3A%0A%0AWhen%20(date%20%2B%20time)%3A%0A%0AWhere%3A%0A%0AHost%2Forganizer%3A%0A%0ALink%20or%20more%20info%3A%0A%0AYour%20name%20(optional)%3A">📧 Submit an event</a>
+  <div class="hint">Or email tyson.clarke@gmail.com directly with subject "SUBMIT EVENT"</div>
+</div>
+
+<!-- Suggestion box -->
+<div class="sub-card center bordered-blue" id="suggest">
+  <span class="pill gray">Suggesting changes to this site?</span>
+  <h3>Site suggestions go here</h3>
+  <p class="lead">For ideas about <strong>this website itself</strong> — features, design, things you'd like to see, things that are broken. <strong>Not for events</strong> — those go in the box above ⬆️.</p>
+  <a class="btn" href="mailto:tyson.clarke@gmail.com?subject=SITE%20SUGGESTION%20-%20BRF%20Events&body=My%20suggestion%20for%20brfevents.com%3A%0A%0A%0A%0A(This%20is%20about%20the%20website%2C%20not%20an%20event%20submission.%20Events%20go%20to%20a%20different%20address.)">💡 Send a site suggestion</a>
+  <div class="hint">Reviewed weekly. Not every suggestion gets implemented but every one gets read.</div>
+</div>
+
+</div>
+
+<footer>
+  A free community service maintained by <a href="https://www.facebook.com/tavernblackriverfalls">PJ's Bar</a>, 20 S 2nd Street, BRF.<br>
+  Updated automatically twice a week. Last update: <span id="last-update">2026-04-22</span>.
+</footer>
+
+<script>
+const store = {
+  events: [
+    { id:"chm-ws-426", name:"WWII Artifacts & Corporal Mitchell Red Cloud Jr Exhibit", date:"2026-04-22", endDate:"2026-04-25", host:"Jackson County Historical Society", notes:"8am–5pm daily" },
+    { id:"chm-ws-422a", name:"Watercolor & Sketching Class", date:"2026-04-22", host:"Lunda Community Center", location:"405 WI-54 Trunk", notes:"9:30am–12pm" },
+    { id:"chm-ws-422c", name:"BRFHS Jazz @ Revolution", date:"2026-04-22", host:"BRFHS Music Dept", location:"Revolution", notes:"6:30–7:30pm" },
+    { id:"pj-422-tshirt", name:"Inappropriate T-Shirt Wednesday + Rog BOGO", date:"2026-04-22", host:"PJ's Bar", location:"20 S 2nd St", notes:"Weekly", tys:true },
+    { id:"sch-422", name:"Middle School Band Spring Concert", date:"2026-04-23", host:"BRF School District", location:"Lunda Theater", notes:"7–8pm" },
+    { id:"chm-ws-423", name:"Warrens Community Garage Sale", date:"2026-04-23", endDate:"2026-04-25", host:"Village of Warrens", notes:"8am–5pm" },
+    { id:"sport-b-424", name:"Brewers vs Pittsburgh", date:"2026-04-24", host:"Milwaukee Brewers", notes:"Home — 6:40pm CT", sports:true },
+    { id:"chm-ws-425a", name:"Earth Day Cleanup (Friends of the Black River)", date:"2026-04-25", host:"Friends of the Black River", notes:"8am–5pm" },
+    { id:"chm-ws-425b", name:"Jackson In Action Highway Cleanup", date:"2026-04-25", host:"Jackson In Action", notes:"9–11am" },
+    { id:"chm-ws-425c", name:"Earth Day @ BRF Methodist", date:"2026-04-25", host:"BRF United Methodist", location:"Hilltop Neighborhood Garden", notes:"9–11am" },
+    { id:"chm-ws-425d", name:"Luxe Beauty Spring Fling", date:"2026-04-25", host:"Luxe Beauty Lounge", notes:"10am–2pm" },
+    { id:"hoch-425a", name:"Matthew Teague (live music)", date:"2026-04-25", host:"Ho-Chunk Gaming BRF", location:"Casino Floor", notes:"4–7pm — FREE" },
+    { id:"chm-ws-425e", name:"Uncle Ron (live music)", date:"2026-04-25", host:"Ho-Chunk Gaming BRF", location:"Casino Stage", notes:"8pm–12am — FREE" },
+    { id:"sch-425", name:"BRFHS Prom", date:"2026-04-25", host:"BRFHS", notes:"7pm" },
+    { id:"sport-b-425", name:"Brewers vs Pittsburgh", date:"2026-04-25", host:"Milwaukee Brewers", notes:"Home — 6:10pm CT", sports:true },
+    { id:"chm-ws-426b", name:"Bingo at the Depot (Humane Society Fundraiser)", date:"2026-04-26", host:"Jackson County Humane Society", location:"The Depot, Merrillan", notes:"2pm" },
+    { id:"sport-b-426", name:"Brewers vs Pittsburgh", date:"2026-04-26", host:"Milwaukee Brewers", notes:"Home — 1:10pm CT", sports:true },
+    { id:"chm-ws-427b", name:"2026 Jackson County Fair Kick Off Party", date:"2026-04-27", host:"Jackson County Fair", notes:"Buy tickets online" },
+    { id:"chm-ws-427c", name:"BRF Citywide Garage Sales", date:"2026-04-27", host:"City of BRF", notes:"All day" },
+    { id:"chm-ws-428a", name:"From Skills to Services — Biz Workshop", date:"2026-04-28", notes:"10–11am" },
+    { id:"chm-ws-428b", name:"Hope is in Bloom Blood Drive", date:"2026-04-28", notes:"12–5pm" },
+    { id:"chm-ws-428c", name:"Rozario's Trivia Night", date:"2026-04-28", host:"Rozario's", location:"42 N 1st St", notes:"7–9pm" },
+    { id:"sport-b-428", name:"Brewers vs Arizona", date:"2026-04-28", host:"Milwaukee Brewers", notes:"Home — 6:40pm CT", sports:true },
+    { id:"sport-b-429", name:"Brewers vs Arizona", date:"2026-04-29", host:"Milwaukee Brewers", notes:"Home — 6:40pm CT", sports:true },
+    { id:"sch-429", name:"BRFHS Senior Laude Banquet", date:"2026-04-29", host:"BRFHS", notes:"5–8:30pm" },
+    { id:"sport-b-430", name:"Brewers vs Arizona", date:"2026-04-30", host:"Milwaukee Brewers", notes:"Home — 12:40pm CT", sports:true },
+    { id:"sch-430", name:"Red Cross Blood Drive", date:"2026-04-30", host:"BRFHS / Red Cross", location:"BRF Fieldhouse Commons", notes:"9am–2pm" },
+    { id:"chm-ws-501", name:"Carnegie Library Museum Season Opens", date:"2026-05-01", host:"Carnegie Library Museum", notes:"10am–2pm" },
+    { id:"sun-501", name:"Karaoke @ Sunset Tavern", date:"2026-05-01", host:"Sunset Tavern", location:"N5890 WI-54", notes:"9:30pm (1st Friday)" },
+    { id:"nat-derby", name:"Kentucky Derby", date:"2026-05-02", notes:"Post ~5:30pm CT", national:true },
+    { id:"chm-ws-502a", name:"Merrillan Cruise-in & Flea Market", date:"2026-05-02", host:"Merrillan Lions Club", location:"Merrillan Main St", notes:"11am–5pm" },
+    { id:"chm-ws-502b", name:"Falls Taste Fest", date:"2026-05-02", location:"Milt Lunda Arena", notes:"2–6pm" },
+    { id:"chm-ws-503", name:"Spring Creek Schoolhouse Open", date:"2026-05-03", notes:"12–3pm" },
+    { id:"nat-cinco", name:"Cinco de Drinko @ PJ's", date:"2026-05-05", host:"PJ's Bar", location:"20 S 2nd St", notes:"Margaritas, tequila, the works", tys:true },
+    { id:"chm-ws-506", name:"Community Baby Shower for Moms", date:"2026-05-06", notes:"5:30–7pm" },
+    { id:"chm-ws-508", name:"Knights of Columbus Tootsie Roll Drive", date:"2026-05-08", endDate:"2026-05-09", host:"Knights of Columbus", location:"Hansen's IGA", notes:"9am–5pm" },
+    { id:"sport-b-508", name:"Brewers vs NY Yankees", date:"2026-05-08", host:"Milwaukee Brewers", notes:"Home — 6:40pm CT", sports:true },
+    { id:"sport-b-509a", name:"Brewers vs NY Yankees", date:"2026-05-09", host:"Milwaukee Brewers", notes:"Home — 6:10pm CT", sports:true },
+    { id:"chm-ws-509a", name:"Jackson County E-Recycling Collection", date:"2026-05-09", host:"Jackson County", notes:"8am–2pm" },
+    { id:"chm-ws-509b", name:"Plant & Take: Flower Pots for Mom", date:"2026-05-09", host:"Theisen's BRF", notes:"10am–1pm" },
+    { id:"hoch-509a", name:"Matthew Teague", date:"2026-05-09", host:"Ho-Chunk Gaming BRF", notes:"4–7pm — FREE" },
+    { id:"hoch-509b", name:"The Luck", date:"2026-05-09", host:"Ho-Chunk Gaming BRF", notes:"8pm–12am — FREE" },
+    { id:"sport-b-509b", name:"Brewers vs NY Yankees", date:"2026-05-10", host:"Milwaukee Brewers", notes:"Home — 1:10pm CT", sports:true },
+    { id:"nat-mothersday", name:"Mother's Day", date:"2026-05-10", notes:"Bring her somewhere nice", national:true },
+    { id:"chm-ws-512a", name:"Italian Desserts Class", date:"2026-05-12", host:"Lunda Community Center", notes:"11:30am–1:30pm" },
+    { id:"chm-ws-513a", name:"Jackson County Wellness Extravaganza", date:"2026-05-13", location:"Milt Lunda Arena", notes:"4:30–7:30pm" },
+    { id:"chm-ws-513b", name:"May Business After 5", date:"2026-05-13", host:"Chamber of Commerce", notes:"5–7pm" },
+    { id:"sun-515", name:"Karaoke @ Sunset Tavern", date:"2026-05-15", host:"Sunset Tavern", notes:"9:30pm (3rd Friday)" },
+    { id:"fp-516a", name:"Coulee Region Showdown", date:"2026-05-16", host:"Jackson County Fair Park", location:"Dairy + Livestock Barn", notes:"Livestock show" },
+    { id:"fp-516b", name:"WIFQH Horse Show", date:"2026-05-16", endDate:"2026-05-17", host:"Jackson County Fair Park", notes:"Quarter horse weekend" },
+    { id:"jia-516", name:"2026 Pace & Pedal", date:"2026-05-16", host:"Jackson In Action", notes:"8am" },
+    { id:"sport-b-522", name:"Brewers vs LA Dodgers", date:"2026-05-22", host:"Milwaukee Brewers", notes:"Home — 6:40pm CT", sports:true },
+    { id:"sport-b-523", name:"Brewers vs LA Dodgers", date:"2026-05-23", host:"Milwaukee Brewers", notes:"Home — 6:15pm CT", sports:true },
+    { id:"hoch-523a", name:"Matthew Teague", date:"2026-05-23", host:"Ho-Chunk Gaming BRF", notes:"4–7pm — FREE" },
+    { id:"sport-b-524", name:"Brewers vs LA Dodgers", date:"2026-05-24", host:"Milwaukee Brewers", notes:"Home — 1:10pm CT", sports:true },
+    { id:"sport-b-525", name:"Brewers vs St. Louis", date:"2026-05-25", host:"Milwaukee Brewers", notes:"Home — 1:10pm CT (Memorial Day)", sports:true },
+    { id:"nat-memorial", name:"Memorial Day", date:"2026-05-25", notes:"3-day weekend", national:true },
+    { id:"sport-b-626", name:"Brewers vs Chicago Cubs", date:"2026-06-26", host:"Milwaukee Brewers", notes:"Home — 6:40pm CT", sports:true },
+    { id:"sport-b-627", name:"Brewers vs Chicago Cubs", date:"2026-06-27", host:"Milwaukee Brewers", notes:"Home — 6:10pm CT", sports:true },
+    { id:"sport-b-628", name:"Brewers vs Chicago Cubs", date:"2026-06-28", host:"Milwaukee Brewers", notes:"Home — 1:10pm CT", sports:true },
+    { id:"fb-hoch-613", name:"Blues Traveler w/ The Thundercloud Singers", date:"2026-06-13", host:"Ho-Chunk Gaming BRF", location:"W9010 WI-54", notes:"6pm outdoor — $75" },
+    { id:"jcf-2026", name:"Jackson County Fair", date:"2026-07-28", endDate:"2026-08-02", host:"Jackson County Ag Society", location:"Jackson County Fairgrounds", notes:"Gate starts July 31 at 8am" },
+    { id:"sport-p-910", name:"Packers @ LA Rams (Melbourne)", date:"2026-09-10", host:"Green Bay Packers", notes:"Thu ~6:35pm CT — TVs on at PJ's, Aussie beer night", sports:true },
+    { id:"pj-920-opening", name:"PJ's 2nd Street Closure + Food Vendors", date:"2026-09-20", host:"PJ's Bar", location:"2nd Street, BRF", notes:"Big block party — full details soon", tys:true },
+  ],
+  lastSweep: "2026-04-22",
+};
+
+function parseDate(s) { return new Date(s + "T12:00:00"); }
+function fmtDay(d) { return d.toLocaleDateString("en-US", {weekday:"short", month:"short", day:"numeric"}); }
+function fmtLong(d) { return d.toLocaleDateString("en-US", {weekday:"long", month:"long", day:"numeric"}); }
+function monthName(m) { return new Date(2026, m, 1).toLocaleDateString("en-US", {month:"long"}); }
+function escapeHtml(s) { return (s||"").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+
+const TODAY = new Date(Math.max(Date.now(), new Date(2026,3,22).getTime()));
+TODAY.setHours(12,0,0,0);
+
+function weekRange(base) {
+  const d = new Date(base);
+  const dow = d.getDay();
+  const sun = new Date(d); sun.setDate(d.getDate() - dow);
+  const sat = new Date(sun); sat.setDate(sun.getDate() + 6);
+  return [sun, sat];
+}
+
+function eventsInRange(start, end) {
+  const out = [];
+  store.events.forEach(e => {
+    const d = parseDate(e.date);
+    const endD = e.endDate ? parseDate(e.endDate) : d;
+    if (endD >= start && d <= end) out.push(e);
+  });
+  out.sort((a,b) => a.date.localeCompare(b.date) || a.name.localeCompare(b.name));
+  return out;
+}
+
+function classify(e) {
+  if (e.tys) return 'tys';
+  if (e.sports && /cubs|packers/i.test(e.name)) return 'sports-hot';
+  if (e.sports) return 'sports';
+  if (e.national) return 'national';
+  return '';
+}
+
+function googleCalUrl(e) {
+  const dt = parseDate(e.date);
+  const ed = e.endDate ? parseDate(e.endDate) : new Date(dt.getTime() + 2*3600*1000);
+  const fmt = d => d.toISOString().replace(/[-:]/g,'').split('.')[0] + 'Z';
+  const text = encodeURIComponent(e.name);
+  const details = encodeURIComponent([e.host, e.notes].filter(Boolean).join('. '));
+  const loc = encodeURIComponent(e.location || '');
+  return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${text}&dates=${fmt(dt)}/${fmt(ed)}&details=${details}&location=${loc}`;
+}
+
+function fbShareUrl(e) {
+  const t = `${e.name} — ${fmtDay(parseDate(e.date))}`;
+  return `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(location.href)}&quote=${encodeURIComponent(t)}`;
+}
+
+function eventHtml(e) {
+  const cls = classify(e);
+  let html = `<div class="event ${cls}"><div class="name">${escapeHtml(e.name)}</div>`;
+  const meta = [e.host, e.location, e.notes].filter(Boolean).map(escapeHtml).join(" • ");
+  if (meta) html += `<div class="meta">${meta}</div>`;
+  html += `<div class="event-actions">
+    <a href="${googleCalUrl(e)}" target="_blank" rel="noopener">+ Calendar</a>
+    <a href="${fbShareUrl(e)}" target="_blank" rel="noopener">Share</a>
+  </div></div>`;
+  return html;
+}
+
+function renderWeek(offset = 0) {
+  const base = new Date(TODAY); base.setDate(TODAY.getDate() + offset*7);
+  const [start, end] = weekRange(base);
+  const evts = eventsInRange(start, end);
+  const byDay = {};
+  evts.forEach(e => (byDay[e.date] = byDay[e.date] || []).push(e));
+  let html = '';
+  if (evts.length === 0) {
+    html += `<div class="event"><div class="meta">Nothing on the calendar for this range yet. Check back soon or <a href="#submit">submit your event</a>.</div></div>`;
+    return html;
+  }
+  Object.keys(byDay).sort().forEach(d => {
+    html += `<div class="day-group"><div class="day-hdr">${fmtLong(parseDate(d))}</div>`;
+    byDay[d].forEach(e => html += eventHtml(e));
+    html += `</div>`;
+  });
+  return html;
+}
+
+function renderMonth() {
+  const m = TODAY.getMonth();
+  const y = TODAY.getFullYear();
+  const start = new Date(y, m, 1);
+  const end = new Date(y, m+1, 0, 23, 59);
+  const evts = eventsInRange(start, end);
+  const byDay = {};
+  evts.forEach(e => (byDay[e.date] = byDay[e.date] || []).push(e));
+  let html = `<div class="day-hdr">${monthName(m)} ${y}</div>`;
+  if (evts.length === 0) {
+    html += `<div class="event"><div class="meta">Nothing yet. <a href="#submit">Submit an event.</a></div></div>`;
+    return html;
+  }
+  Object.keys(byDay).sort().forEach(d => {
+    html += `<div class="day-group"><div class="day-hdr" style="font-size:13px">${fmtLong(parseDate(d))}</div>`;
+    byDay[d].forEach(e => html += eventHtml(e));
+    html += `</div>`;
+  });
+  return html;
+}
+
+function renderYear() {
+  const y = 2026;
+  let html = `<div class="year-grid">`;
+  for (let m = 0; m < 12; m++) {
+    const monthEvts = store.events.filter(e => {
+      const d = parseDate(e.date);
+      return d.getFullYear() === y && d.getMonth() === m;
+    }).sort((a,b) => a.date.localeCompare(b.date));
+    html += `<div class="year-month"><h3>${monthName(m)} (${monthEvts.length})</h3>`;
+    if (monthEvts.length === 0) {
+      html += `<div style="font-size:12px;color:var(--muted)">no events yet</div>`;
+    } else {
+      monthEvts.slice(0, 8).forEach(e => {
+        const dt = parseDate(e.date);
+        html += `<div class="y-evt"><span class="y-date">${dt.getMonth()+1}/${dt.getDate()}</span> ${escapeHtml(e.name)}</div>`;
+      });
+      if (monthEvts.length > 8) html += `<div class="y-evt" style="color:var(--muted)">+${monthEvts.length - 8} more…</div>`;
+    }
+    html += `</div>`;
+  }
+  html += `</div>`;
+  return html;
+}
+
+let activeView = 'week';
+function setView(v) {
+  activeView = v;
+  document.getElementById('view').innerHTML =
+    v === 'week' ? renderWeek(0) :
+    v === 'next' ? renderWeek(1) :
+    v === 'month' ? renderMonth() :
+    renderYear();
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.view === v));
+}
+
+document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => setView(t.dataset.view)));
+setView('week');
+
+document.getElementById('last-update').textContent = store.lastSweep;
+</script>
+
+</body>
+</html>

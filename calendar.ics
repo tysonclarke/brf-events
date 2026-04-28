@@ -1,0 +1,340 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//BRF Events//Black River Falls Calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:BRF Events
+X-WR-CALDESC:Community calendar for Black River Falls + Jackson County
+X-WR-TIMEZONE:America/Chicago
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:chm-ws-426@brfevents.com
+DTSTART;VALUE=DATE:20260422
+DTEND;VALUE=DATE:20260426
+SUMMARY:WWII Artifacts & Corporal Mitchell Red Cloud Jr Exhibit
+LOCATION:Jackson County Historical Society
+DESCRIPTION:8am-5pm daily
+END:VEVENT
+BEGIN:VEVENT
+UID:chm-ws-422a@brfevents.com
+DTSTART;TZID=America/Chicago:20260422T093000
+DTEND;TZID=America/Chicago:20260422T120000
+SUMMARY:Watercolor & Sketching Class
+LOCATION:Lunda Community Center, 405 WI-54 Trunk
+END:VEVENT
+BEGIN:VEVENT
+UID:chm-ws-422c@brfevents.com
+DTSTART;TZID=America/Chicago:20260422T183000
+DTEND;TZID=America/Chicago:20260422T193000
+SUMMARY:BRFHS Jazz @ Revolution
+LOCATION:Revolution
+DESCRIPTION:BRFHS Music Dept
+END:VEVENT
+BEGIN:VEVENT
+UID:pj-422-tshirt@brfevents.com
+DTSTART;VALUE=DATE:20260422
+SUMMARY:Inappropriate T-Shirt Wednesday + Rog BOGO
+LOCATION:PJ's Bar\, 20 S 2nd St\, Black River Falls
+DESCRIPTION:Weekly Wednesday promo at PJ's
+END:VEVENT
+BEGIN:VEVENT
+UID:sch-422@brfevents.com
+DTSTART;TZID=America/Chicago:20260423T190000
+DTEND;TZID=America/Chicago:20260423T200000
+SUMMARY:Middle School Band Spring Concert
+LOCATION:Lunda Theater
+DESCRIPTION:BRF School District
+END:VEVENT
+BEGIN:VEVENT
+UID:chm-ws-423@brfevents.com
+DTSTART;VALUE=DATE:20260423
+DTEND;VALUE=DATE:20260426
+SUMMARY:Warrens Community Garage Sale
+LOCATION:Village of Warrens
+DESCRIPTION:8am-5pm
+END:VEVENT
+BEGIN:VEVENT
+UID:sport-b-424@brfevents.com
+DTSTART;TZID=America/Chicago:20260424T184000
+DTEND;TZID=America/Chicago:20260424T220000
+SUMMARY:Brewers vs Pittsburgh
+LOCATION:American Family Field\, Milwaukee
+DESCRIPTION:Home game - 6:40pm CT (Friday)
+END:VEVENT
+BEGIN:VEVENT
+UID:chm-ws-425a@brfevents.com
+DTSTART;TZID=America/Chicago:20260425T080000
+DTEND;TZID=America/Chicago:20260425T170000
+SUMMARY:Earth Day Cleanup (Friends of the Black River)
+DESCRIPTION:Friends of the Black River - 8am to 5pm
+END:VEVENT
+BEGIN:VEVENT
+UID:chm-ws-425b@brfevents.com
+DTSTART;TZID=America/Chicago:20260425T090000
+DTEND;TZID=America/Chicago:20260425T110000
+SUMMARY:Jackson In Action Highway Cleanup
+DESCRIPTION:Jackson In Action Earth Day cleanup
+END:VEVENT
+BEGIN:VEVENT
+UID:chm-ws-425c@brfevents.com
+DTSTART;TZID=America/Chicago:20260425T090000
+DTEND;TZID=America/Chicago:20260425T110000
+SUMMARY:Earth Day @ BRF Methodist
+LOCATION:Hilltop Neighborhood Garden
+DESCRIPTION:BRF United Methodist Church
+END:VEVENT
+BEGIN:VEVENT
+UID:chm-ws-425d@brfevents.com
+DTSTART;TZID=America/Chicago:20260425T100000
+DTEND;TZID=America/Chicago:20260425T140000
+SUMMARY:Luxe Beauty Lounge Spring Fling
+DESCRIPTION:Luxe Beauty Lounge - 10am to 2pm
+END:VEVENT
+BEGIN:VEVENT
+UID:hoch-425a@brfevents.com
+DTSTART;TZID=America/Chicago:20260425T160000
+DTEND;TZID=America/Chicago:20260425T190000
+SUMMARY:Matthew Teague (live music)
+LOCATION:Ho-Chunk Gaming BRF\, Casino Floor
+DESCRIPTION:FREE
+END:VEVENT
+BEGIN:VEVENT
+UID:chm-ws-425e@brfevents.com
+DTSTART;TZID=America/Chicago:20260425T200000
+DTEND;TZID=America/Chicago:20260426T000000
+SUMMARY:Uncle Ron (live music)
+LOCATION:Ho-Chunk Gaming BRF\, Casino Stage
+DESCRIPTION:FREE
+END:VEVENT
+BEGIN:VEVENT
+UID:sch-425@brfevents.com
+DTSTART;TZID=America/Chicago:20260425T190000
+DTEND;TZID=America/Chicago:20260425T230000
+SUMMARY:BRFHS Prom
+LOCATION:BRFHS
+END:VEVENT
+BEGIN:VEVENT
+UID:sport-b-425@brfevents.com
+DTSTART;TZID=America/Chicago:20260425T181000
+DTEND;TZID=America/Chicago:20260425T220000
+SUMMARY:Brewers vs Pittsburgh
+LOCATION:American Family Field\, Milwaukee
+DESCRIPTION:Home game - 6:10pm CT (Saturday)
+END:VEVENT
+BEGIN:VEVENT
+UID:chm-ws-426b@brfevents.com
+DTSTART;TZID=America/Chicago:20260426T140000
+SUMMARY:Bingo at the Depot - Humane Society Fundraiser
+LOCATION:The Depot Hotel & Saloon\, Merrillan
+DESCRIPTION:Jackson County Humane Society Fundraiser
+END:VEVENT
+BEGIN:VEVENT
+UID:sport-b-426@brfevents.com
+DTSTART;TZID=America/Chicago:20260426T131000
+DTEND;TZID=America/Chicago:20260426T160000
+SUMMARY:Brewers vs Pittsburgh
+LOCATION:American Family Field\, Milwaukee
+DESCRIPTION:Home game - 1:10pm CT (Sunday)
+END:VEVENT
+BEGIN:VEVENT
+UID:chm-ws-427b@brfevents.com
+DTSTART;VALUE=DATE:20260427
+SUMMARY:2026 Jackson County Fair Kick Off Party
+DESCRIPTION:Buy tickets online
+END:VEVENT
+BEGIN:VEVENT
+UID:chm-ws-427c@brfevents.com
+DTSTART;VALUE=DATE:20260427
+SUMMARY:BRF Citywide Garage Sales
+LOCATION:City of Black River Falls
+DESCRIPTION:All day
+END:VEVENT
+BEGIN:VEVENT
+UID:chm-ws-428c@brfevents.com
+DTSTART;TZID=America/Chicago:20260428T190000
+DTEND;TZID=America/Chicago:20260428T210000
+SUMMARY:Rozario's Trivia Night
+LOCATION:Rozario's Pizza Pasta Pub\, 42 N 1st St
+END:VEVENT
+BEGIN:VEVENT
+UID:sch-429@brfevents.com
+DTSTART;TZID=America/Chicago:20260429T170000
+DTEND;TZID=America/Chicago:20260429T203000
+SUMMARY:BRFHS Senior Laude Banquet
+END:VEVENT
+BEGIN:VEVENT
+UID:sch-430@brfevents.com
+DTSTART;TZID=America/Chicago:20260430T090000
+DTEND;TZID=America/Chicago:20260430T140000
+SUMMARY:Red Cross Blood Drive
+LOCATION:BRF Fieldhouse Commons
+DESCRIPTION:Schedule at RedCrossBlood.org code BRFHS
+END:VEVENT
+BEGIN:VEVENT
+UID:sun-501@brfevents.com
+DTSTART;TZID=America/Chicago:20260501T213000
+DTEND;TZID=America/Chicago:20260502T020000
+SUMMARY:Karaoke @ Sunset Tavern (1st Friday)
+LOCATION:Sunset Tavern\, N5890 WI-54
+END:VEVENT
+BEGIN:VEVENT
+UID:nat-derby@brfevents.com
+DTSTART;TZID=America/Chicago:20260502T173000
+SUMMARY:Kentucky Derby
+DESCRIPTION:Post time approximately 5:30pm CT
+END:VEVENT
+BEGIN:VEVENT
+UID:chm-ws-502a@brfevents.com
+DTSTART;TZID=America/Chicago:20260502T110000
+DTEND;TZID=America/Chicago:20260502T170000
+SUMMARY:Merrillan Cruise-in & Flea Market
+LOCATION:Merrillan Main St
+DESCRIPTION:Merrillan Lions Club
+END:VEVENT
+BEGIN:VEVENT
+UID:chm-ws-502b@brfevents.com
+DTSTART;TZID=America/Chicago:20260502T140000
+DTEND;TZID=America/Chicago:20260502T180000
+SUMMARY:Falls Taste Fest
+LOCATION:Milt Lunda Memorial Arena\, 388 Melrose St
+END:VEVENT
+BEGIN:VEVENT
+UID:nat-cinco@brfevents.com
+DTSTART;VALUE=DATE:20260505
+SUMMARY:Cinco de Drinko @ PJ's
+LOCATION:PJ's Bar\, 20 S 2nd St
+DESCRIPTION:Margaritas\, tequila\, the works
+END:VEVENT
+BEGIN:VEVENT
+UID:chm-ws-508@brfevents.com
+DTSTART;VALUE=DATE:20260508
+DTEND;VALUE=DATE:20260510
+SUMMARY:Knights of Columbus Tootsie Roll Drive
+LOCATION:Hansen's IGA
+END:VEVENT
+BEGIN:VEVENT
+UID:sport-b-508@brfevents.com
+DTSTART;TZID=America/Chicago:20260508T184000
+DTEND;TZID=America/Chicago:20260508T220000
+SUMMARY:Brewers vs NY Yankees
+LOCATION:American Family Field\, Milwaukee
+DESCRIPTION:Home - 6:40pm CT (marquee)
+END:VEVENT
+BEGIN:VEVENT
+UID:sport-b-509a@brfevents.com
+DTSTART;TZID=America/Chicago:20260509T181000
+DTEND;TZID=America/Chicago:20260509T220000
+SUMMARY:Brewers vs NY Yankees
+LOCATION:American Family Field\, Milwaukee
+DESCRIPTION:Home - 6:10pm CT (marquee)
+END:VEVENT
+BEGIN:VEVENT
+UID:sport-b-509b@brfevents.com
+DTSTART;TZID=America/Chicago:20260510T131000
+DTEND;TZID=America/Chicago:20260510T160000
+SUMMARY:Brewers vs NY Yankees
+LOCATION:American Family Field\, Milwaukee
+DESCRIPTION:Home - 1:10pm CT
+END:VEVENT
+BEGIN:VEVENT
+UID:nat-mothersday@brfevents.com
+DTSTART;VALUE=DATE:20260510
+SUMMARY:Mother's Day
+END:VEVENT
+BEGIN:VEVENT
+UID:fp-516a@brfevents.com
+DTSTART;VALUE=DATE:20260516
+SUMMARY:Coulee Region Showdown
+LOCATION:Jackson County Fair Park - Dairy + Livestock Barn
+END:VEVENT
+BEGIN:VEVENT
+UID:fp-516b@brfevents.com
+DTSTART;VALUE=DATE:20260516
+DTEND;VALUE=DATE:20260518
+SUMMARY:WIFQH Horse Show
+LOCATION:Jackson County Fair Park
+END:VEVENT
+BEGIN:VEVENT
+UID:jia-516@brfevents.com
+DTSTART;TZID=America/Chicago:20260516T080000
+SUMMARY:2026 Pace & Pedal
+DESCRIPTION:Jackson In Action
+END:VEVENT
+BEGIN:VEVENT
+UID:sport-b-522@brfevents.com
+DTSTART;TZID=America/Chicago:20260522T184000
+SUMMARY:Brewers vs LA Dodgers
+LOCATION:American Family Field
+DESCRIPTION:Home - 6:40pm CT (marquee)
+END:VEVENT
+BEGIN:VEVENT
+UID:sport-b-523@brfevents.com
+DTSTART;TZID=America/Chicago:20260523T181500
+SUMMARY:Brewers vs LA Dodgers
+LOCATION:American Family Field
+DESCRIPTION:Home - 6:15pm CT (marquee)
+END:VEVENT
+BEGIN:VEVENT
+UID:sport-b-525@brfevents.com
+DTSTART;TZID=America/Chicago:20260525T131000
+SUMMARY:Brewers vs St. Louis (Memorial Day)
+LOCATION:American Family Field
+DESCRIPTION:Home - 1:10pm CT
+END:VEVENT
+BEGIN:VEVENT
+UID:nat-memorial@brfevents.com
+DTSTART;VALUE=DATE:20260525
+SUMMARY:Memorial Day
+END:VEVENT
+BEGIN:VEVENT
+UID:fb-hoch-613@brfevents.com
+DTSTART;TZID=America/Chicago:20260613T180000
+SUMMARY:Blues Traveler w/ The Thundercloud Singers
+LOCATION:Ho-Chunk Gaming BRF\, W9010 WI-54
+DESCRIPTION:Outdoor concert - $75 (incl $25 rewards play)
+END:VEVENT
+BEGIN:VEVENT
+UID:sport-b-626@brfevents.com
+DTSTART;TZID=America/Chicago:20260626T184000
+SUMMARY:Brewers vs Chicago Cubs
+LOCATION:American Family Field
+DESCRIPTION:Home - 6:40pm CT (RIVALRY)
+END:VEVENT
+BEGIN:VEVENT
+UID:sport-b-627@brfevents.com
+DTSTART;TZID=America/Chicago:20260627T181000
+SUMMARY:Brewers vs Chicago Cubs
+LOCATION:American Family Field
+DESCRIPTION:Home - 6:10pm CT (RIVALRY)
+END:VEVENT
+BEGIN:VEVENT
+UID:sport-b-628@brfevents.com
+DTSTART;TZID=America/Chicago:20260628T131000
+SUMMARY:Brewers vs Chicago Cubs
+LOCATION:American Family Field
+DESCRIPTION:Home - 1:10pm CT (RIVALRY)
+END:VEVENT
+BEGIN:VEVENT
+UID:jcf-2026@brfevents.com
+DTSTART;VALUE=DATE:20260728
+DTEND;VALUE=DATE:20260803
+SUMMARY:Jackson County Fair 2026
+LOCATION:Jackson County Fairgrounds\, Black River Falls
+DESCRIPTION:Gate admission starts July 31 at 8am. Buttons 9+ $10\, under 9 free.
+END:VEVENT
+BEGIN:VEVENT
+UID:sport-p-910@brfevents.com
+DTSTART;TZID=America/Chicago:20260910T183500
+SUMMARY:Packers @ LA Rams (Melbourne)
+LOCATION:MCG\, Melbourne\, Australia
+DESCRIPTION:Thursday primetime estimated 6:35pm CT - TVs on at PJ's\, Aussie beer night
+END:VEVENT
+BEGIN:VEVENT
+UID:pj-920-opening@brfevents.com
+DTSTART;VALUE=DATE:20260920
+SUMMARY:PJ's 2nd Street Closure + Food Vendors
+LOCATION:2nd Street\, Black River Falls
+DESCRIPTION:Big block party - full details soon
+END:VEVENT
+END:VCALENDAR
